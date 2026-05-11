@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2196F3">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI对话 - 罗永浩 vs 李诞</title>
+    
+    <link rel="manifest" href="data:application/json;base64,ew0KICAibmFtZSI6ICJBSeWvueivnSAtIOe9l+awuOa1qSB2cyDmnY7or54iLA0KICAic2hvcnRfbmFtZSI6ICJBSeWvueivnSIsDQogICJkZXNjcmlwdGlvbiI6ICJBSeWvueivneW6lOeUqCAtIOe9l+awuOa1qSB2cyDmnY7or54iLA0KICAic3RhcnRfdXJsIjogIi4vaW5kZXguaHRtbCIsDQogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLA0KICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZmZmZmZmIiwNCiAgInRoZW1lX2NvbG9yIjogIiM0YTkwZTIiLA0KICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLA0KICAiaWNvbnMiOiBbDQogICAgew0KICAgICAgInNyYyI6ICJodHRwczovL3BpY3N1bS5waG90b3Mvc2VlZC9pY29uMTkyLzE5Mi8xOTIiLA0KICAgICAgInNpemVzIjogIjE5MngxOTIiLA0KICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIg0KICAgIH0sDQogICAgew0KICAgICAgInNyYyI6ICJodHRwczovL3BpY3N1bS5waG90b3Mvc2VlZC9pY29uNTEyLzUxMi81MTIiLA0KICAgICAgInNpemVzIjogIjUxMng1MTIiLA0KICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIg0KICAgIH0NCiAgXQ0KfQ0K">
+  <script type="module" crossorigin src="/assets/index-9f08e5b1.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vue-vendor-a150aaaa.js">
+  <link rel="stylesheet" href="/assets/index-59c58683.css">
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <header>
+                <h1>AI对话 - 罗永浩 vs 李诞</h1>
+                <div class="status">
+                    <span :class="{'status-active': isSpeaking}" class="status-indicator">
+                        {{ isSpeaking ? '语音播放中' : '静音' }}
+                    </span>
+                </div>
+            </header>
+
+            <div class="chat-container">
+                <div class="chat-messages" ref="chatMessages">
+                    <div 
+                        v-for="(message, index) in messages" 
+                        :key="index" 
+                        :class="['message', message.role]"
+                    >
+                        <div class="avatar">
+                            <div class="avatar-img">{{ getAvatar(message.role) }}</div>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="sender-name">{{ getSenderName(message.role) }}</span>
+                                <span class="message-time">{{ formatTime(message.time) }}</span>
+                            </div>
+                            <div class="message-text">{{ message.content }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            v-model="userInput" 
+                            @keyup.enter="sendMessage" 
+                            placeholder="输入你想说的话..."
+                            class="message-input"
+                        >
+                        <button @click="sendMessage" class="send-button">发送</button>
+                    </div>
+                    <div class="controls">
+                        <button @click="toggleAutoChat" :class="{'active': autoChat}" class="control-button">
+                            {{ autoChat ? '暂停自动对话' : '开始自动对话' }}
+                        </button>
+                        <button @click="clearMessages" class="control-button">清空对话</button>
+                        <button @click="toggleSpeech" :class="{'active': speechEnabled}" class="control-button">
+                            {{ speechEnabled ? '语音开启' : '语音关闭' }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('pwabuilder-sw.js');
+      });
+    }
+    </script>
+</body>
+</html>
